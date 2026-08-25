@@ -14,6 +14,20 @@ public final class MiningItems {
 
 	public static final Map<String, String> DISPLAY_NAMES = build();
 
+	// {bazaar-id-suffix, display name} - full id is "<TIER>_" + suffix, e.g. "ROUGH_RUBY_GEM".
+	private static final String[][] GEMSTONES = {
+			{"RUBY_GEM", "Ruby"},
+			{"AMBER_GEM", "Amber"},
+			{"SAPPHIRE_GEM", "Sapphire"},
+			{"AMETHYST_GEM", "Amethyst"},
+			{"JADE_GEM", "Jade"},
+			{"TOPAZ_GEM", "Topaz"},
+			{"AQUAMARINE_GEM", "Aquamarine"},
+			{"CITRINE_GEM", "Citrine"},
+			{"ONYX_GEM", "Onyx"},
+			{"PERIDOT_GEM", "Peridot"},
+	};
+
 	private static Map<String, String> build() {
 		Map<String, String> m = new LinkedHashMap<>();
 
@@ -41,17 +55,37 @@ public final class MiningItems {
 		m.put("TUNGSTEN", "Tungsten");
 		m.put("GLACITE", "Glacite");
 
-		// Crystal Hollows gemstones (rough tier)
-		m.put("ROUGH_RUBY_GEM", "Rough Ruby Gemstone");
-		m.put("ROUGH_AMBER_GEM", "Rough Amber Gemstone");
-		m.put("ROUGH_SAPPHIRE_GEM", "Rough Sapphire Gemstone");
-		m.put("ROUGH_AMETHYST_GEM", "Rough Amethyst Gemstone");
-		m.put("ROUGH_JADE_GEM", "Rough Jade Gemstone");
-		m.put("ROUGH_TOPAZ_GEM", "Rough Topaz Gemstone");
-		m.put("ROUGH_AQUAMARINE_GEM", "Rough Aquamarine Gemstone");
-		m.put("ROUGH_CITRINE_GEM", "Rough Citrine Gemstone");
-		m.put("ROUGH_ONYX_GEM", "Rough Onyx Gemstone");
-		m.put("ROUGH_PERIDOT_GEM", "Rough Peridot Gemstone");
+		// Enchanted (160x-compressed) forms - these have their own sack entries
+		// and Bazaar prices, and are worth tracking separately from the raw ore.
+		m.put("ENCHANTED_COAL", "Enchanted Coal");
+		m.put("ENCHANTED_IRON", "Enchanted Iron");
+		m.put("ENCHANTED_GOLD", "Enchanted Gold");
+		m.put("ENCHANTED_DIAMOND", "Enchanted Diamond");
+		m.put("ENCHANTED_EMERALD", "Enchanted Emerald");
+		m.put("ENCHANTED_REDSTONE", "Enchanted Redstone");
+		m.put("ENCHANTED_QUARTZ", "Enchanted Quartz");
+		m.put("ENCHANTED_OBSIDIAN", "Enchanted Obsidian");
+		m.put("ENCHANTED_GLOWSTONE", "Enchanted Glowstone");
+		m.put("ENCHANTED_HARD_STONE", "Enchanted Hard Stone");
+		m.put("ENCHANTED_MYCELIUM", "Enchanted Mycelium");
+		m.put("ENCHANTED_NETHERRACK", "Enchanted Netherrack");
+		m.put("ENCHANTED_LAPIS_LAZULI", "Enchanted Lapis Lazuli");
+		m.put("ENCHANTED_MITHRIL", "Enchanted Mithril");
+		m.put("ENCHANTED_TITANIUM", "Enchanted Titanium");
+		m.put("ENCHANTED_UMBER", "Enchanted Umber");
+		m.put("ENCHANTED_TUNGSTEN", "Enchanted Tungsten");
+		m.put("ENCHANTED_GLACITE", "Enchanted Glacite");
+
+		// Crystal Hollows gemstones - every quality tier, not just Rough.
+		for (String[] gem : GEMSTONES) {
+			String id = gem[0];
+			String name = gem[1];
+			m.put("ROUGH_" + id, "Rough " + name + " Gemstone");
+			m.put("FLAWED_" + id, "Flawed " + name + " Gemstone");
+			m.put("FINE_" + id, "Fine " + name + " Gemstone");
+			m.put("FLAWLESS_" + id, "Flawless " + name + " Gemstone");
+			m.put("PERFECT_" + id, "Perfect " + name + " Gemstone");
+		}
 		m.put("LAPIS_CRYSTAL", "Lapis Crystal");
 
 		// Glacite Mineshaft loot

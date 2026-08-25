@@ -95,8 +95,10 @@ Three things worth knowing:
   cycles.
 - **Only items in the mining allowlist count.** See
   `src/client/java/com/miningprofittracker/data/MiningItems.java` for the
-  full list (ores, Crystal Hollows gemstones, Dwarven/Glacite metals,
-  Glacite Mineshaft loot, fossils). Edit that file and rebuild if you want
+  full list: ores, their enchanted (160x) forms, Dwarven/Glacite metals and
+  their enchanted forms, all five Crystal Hollows gemstone tiers (Rough
+  through Perfect) for every gem type, Glacite Mineshaft loot, and fossils.
+  Edit that file and rebuild if you want
   to track something else.
 
 ## A note on accuracy
