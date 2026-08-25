@@ -37,16 +37,25 @@ a matching Fabric API jar into your `.minecraft/mods` folder.
 
 ## Using it in-game
 
-1. Get an API key from <https://developer.hypixel.net> and run:
+1. **Enable API access on your profile.** In-game, open the SkyBlock menu →
+   your head icon / profile settings → **API Settings**, and turn on
+   **Inventory API** and **Sacks** (naming varies slightly by client). This
+   is a per-player, per-profile opt-in on Hypixel's side — without it, the
+   public API silently omits your sack data and the mod has nothing to read,
+   even though everything else looks like it's working.
+2. Get an API key from <https://developer.hypixel.net> and run:
    ```
    /miningprofit apikey YOUR-KEY-HERE
    ```
-2. Join your SkyBlock profile, get to your mining spot, then run:
+3. Join your SkyBlock profile, get to your mining spot, then run:
    ```
    /miningprofit start
    ```
-3. The HUD panel appears above chat. It updates as your sacks fill up.
-4. When you're done:
+4. The HUD panel appears above chat and shows elapsed session time. Give it
+   past the first ~60-second poll — the very first reading only sets the
+   baseline, so `+0` for the first cycle is expected. If it says **"Hypixel
+   sent no sack data"**, that's step 1 above not being enabled yet.
+5. When you're done:
    ```
    /miningprofit stop
    ```
@@ -76,8 +85,11 @@ any sack item that went up gets multiplied by its current Bazaar price
 Coin purse changes are tracked separately so you can see actual realized
 coins alongside the "value gained" estimate.
 
-Two things worth knowing:
+Three things worth knowing:
 
+- **API Settings must be enabled in-game** (see step 1 above) or Hypixel
+  won't send sack data at all. The HUD will say "Hypixel sent no sack data"
+  if this is the problem.
 - **Hypixel's profile data lags a little.** It's not instant, so very short
   sessions (under a minute or two) won't show much — give it a few polling
   cycles.

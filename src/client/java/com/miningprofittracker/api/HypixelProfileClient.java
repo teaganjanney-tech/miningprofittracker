@@ -36,9 +36,9 @@ public final class HypixelProfileClient {
 	private HypixelProfileClient() {
 	}
 
-	public record ProfileSnapshot(boolean success, String error, double coinPurse, Map<String, Long> sacks) {
+	public record ProfileSnapshot(boolean success, String error, String warning, double coinPurse, Map<String, Long> sacks) {
 		public static ProfileSnapshot failure(String error) {
-			return new ProfileSnapshot(false, error, 0, Map.of());
+			return new ProfileSnapshot(false, error, null, 0, Map.of());
 		}
 	}
 
@@ -96,9 +96,20 @@ public final class HypixelProfileClient {
 				return ProfileSnapshot.failure("Player data missing from selected profile (is API access enabled in-game?).");
 			}
 
+			MiningProfitTracker.LOGGER.info("Hypixel profile member fields: {}", member.keySet());
+
 			double coinPurse = readCoinPurse(member);
+			boolean sacksFieldPresent = member.has("sacks_counts") || member.has("sacks");
 			Map<String, Long> sacks = readSacks(member);
-			return new ProfileSnapshot(true, null, coinPurse, sacks);
+
+			String warning = null;
+			if (!sacksFieldPresent) {
+				warning = "Hypixel sent no sack data. Enable API Settings > Sacks/Inventory for this profile in-game.";
+			} else if (sacks.isEmpty()) {
+				warning = "Sacks data came back empty from Hypixel (empty sacks, or a field name changed).";
+			}
+
+			return new ProfileSnapshot(true, null, warning, coinPurse, sacks);
 		} catch (RuntimeException e) {
 			MiningProfitTracker.LOGGER.warn("Failed to parse Hypixel profile response", e);
 			return ProfileSnapshot.failure("Failed to parse Hypixel response: " + e.getMessage());

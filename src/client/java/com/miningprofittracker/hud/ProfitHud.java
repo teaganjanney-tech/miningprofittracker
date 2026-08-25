@@ -24,6 +24,7 @@ public final class ProfitHud {
 	private static final int WHITE = 0xFFE9E9F0;
 	private static final int DIM = 0xFF9797A8;
 	private static final int RED = 0xFFE8596B;
+	private static final int WARN = 0xFFE8B84A;
 
 	private ProfitHud() {
 	}
@@ -42,7 +43,9 @@ public final class ProfitHud {
 		int lineHeight = 10;
 
 		List<ProfitSession.ItemGain> top = session.topGains(4);
-		int lines = 2 + (session.lastError() != null ? 1 : 0) + top.size();
+		boolean showWaiting = session.isActive() && !session.hasReceivedFirstSnapshot() && session.lastError() == null;
+		int extraLines = (session.lastError() != null ? 1 : 0) + (session.lastWarning() != null ? 1 : 0) + (showWaiting ? 1 : 0);
+		int lines = 2 + extraLines + top.size();
 		int height = 6 + lines * lineHeight;
 
 		graphics.fill(x, y, x + width, y + height, BG);
@@ -54,7 +57,9 @@ public final class ProfitHud {
 		int textX = x + 6;
 		int textY = y + 5;
 
-		String title = session.isActive() ? "Mining Profit — tracking" : "Mining Profit — stopped (/miningprofit start)";
+		String title = session.isActive()
+				? "Mining Profit — tracking (" + formatDuration(session.elapsedMillis()) + ")"
+				: "Mining Profit — stopped (/miningprofit start)";
 		graphics.text(font, title, textX, textY, session.isActive() ? GOLD : DIM, false);
 		textY += lineHeight;
 
@@ -66,6 +71,16 @@ public final class ProfitHud {
 
 		if (session.lastError() != null) {
 			graphics.text(font, trim(font, session.lastError(), width - 12), textX, textY, RED, false);
+			textY += lineHeight;
+		}
+
+		if (session.lastWarning() != null) {
+			graphics.text(font, trim(font, session.lastWarning(), width - 12), textX, textY, WARN, false);
+			textY += lineHeight;
+		}
+
+		if (showWaiting) {
+			graphics.text(font, "Waiting for first Hypixel API reading...", textX, textY, DIM, false);
 			textY += lineHeight;
 		}
 
@@ -86,6 +101,13 @@ public final class ProfitHud {
 			sb.append(c);
 		}
 		return sb + ellipsis;
+	}
+
+	private static String formatDuration(long millis) {
+		long totalSeconds = millis / 1000;
+		long minutes = totalSeconds / 60;
+		long seconds = totalSeconds % 60;
+		return minutes + "m" + (seconds < 10 ? "0" : "") + seconds + "s";
 	}
 
 	private static String formatSigned(double value) {

@@ -30,6 +30,7 @@ public class ProfitSession {
 	private double purseDelta = 0;
 
 	private String lastError = null;
+	private String lastWarning = null;
 	private long lastUpdateMillis = 0;
 
 	public void start() {
@@ -43,6 +44,7 @@ public class ProfitSession {
 		gainedCoins.clear();
 		purseDelta = 0;
 		lastError = null;
+		lastWarning = null;
 	}
 
 	public void stop() {
@@ -63,8 +65,16 @@ public class ProfitSession {
 		return lastError;
 	}
 
+	public String lastWarning() {
+		return lastWarning;
+	}
+
 	public long lastUpdateMillis() {
 		return lastUpdateMillis;
+	}
+
+	public boolean hasReceivedFirstSnapshot() {
+		return lastUpdateMillis != 0;
 	}
 
 	/** Applies a fresh sacks/purse reading. The first reading after start() just sets the baseline. */
@@ -76,9 +86,11 @@ public class ProfitSession {
 			return;
 		}
 		lastError = null;
+		lastWarning = snap.warning();
+		boolean firstSnapshot = lastUpdateMillis == 0;
 		lastUpdateMillis = System.currentTimeMillis();
 
-		if (baselineSacks.isEmpty() && lastSacks.isEmpty() && baselinePurse == 0 && lastPurse == 0) {
+		if (firstSnapshot) {
 			baselineSacks = snap.sacks();
 			lastSacks = snap.sacks();
 			baselinePurse = snap.coinPurse();
