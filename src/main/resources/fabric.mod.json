@@ -1,0 +1,26 @@
+{
+	"schemaVersion": 1,
+	"id": "miningprofittracker",
+	"version": "${version}",
+	"name": "Mining Profit Tracker",
+	"description": "Tracks your SkyBlock sacks and coin purse live, prices the gains against the Bazaar, and shows your mining coins/hour on the HUD.",
+	"authors": [
+		"gigglebaitsabitch"
+	],
+	"contact": {
+		"sources": "https://github.com/teaganjanney-tech/miningprofittracker"
+	},
+	"license": "CC0-1.0",
+	"environment": "client",
+	"entrypoints": {
+		"client": [
+			"com.miningprofittracker.MiningProfitTracker"
+		]
+	},
+	"depends": {
+		"fabricloader": ">=0.19.3",
+		"minecraft": "~26.1",
+		"java": ">=25",
+		"fabric-api": "*"
+	}
+}
